@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
+const emailConfig = require('../config/email');
 
 const router = express.Router();
 const makeToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
@@ -44,25 +45,26 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// POST /api/auth/forgot-password — reset link banao
+// POST /api/auth/forgot-password — reset link email se bhejta hai
 // Asal token kabhi DB me nahi jata, sirf us ka hash + 15 minute ki expiry jati hai.
-// Email service is project me nahi hai, is liye reset link jawab me diya jata hai
-// (demo ke liye); asal app me ye link email se bheja jata hai.
+// Reset link ab Nodemailer se Gmail ke zariye user ke email par jata hai (config/email.js).
+// Email set nahi ho to saaf 500 jawab milta hai, screen par koi demo link nahi dikhta.
 router.post('/forgot-password', async (req, res) => {
   try {
     const { email } = req.body;
     const user = await User.findOne({ email });
     // Email na mile to bhi wahi jawab, taake koi ye na jaan sake ke email registered hai ya nahi
     if (!user) return res.json({ message: 'If an account exists for this email, a password reset link has been sent.' });
+    if (!emailConfig.isConfigured()) {
+      return res.status(500).json({ message: 'Email service is not configured yet. Please try again later.' });
+    }
     const token = crypto.randomBytes(32).toString('hex');
     user.resetPasswordToken = crypto.createHash('sha256').update(token).digest('hex');
     user.resetPasswordExpire = Date.now() + 15 * 60 * 1000;
     await user.save({ validateBeforeSave: false });
     const base = req.headers.origin || '';
-    res.json({
-      message: 'If an account exists for this email, a password reset link has been sent.',
-      resetUrl: `${base}/reset-password/${token}`,
-    });
+    await emailConfig.sendResetEmail(user.email, user.name, `${base}/reset-password/${token}`);
+    res.json({ message: 'If an account exists for this email, a password reset link has been sent.' });
   } catch (e) {
     res.status(500).json({ message: e.message });
   }

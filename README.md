@@ -61,6 +61,9 @@ npm run dev
 ```
 Frontend: http://localhost:5173
 
+## Forgot password (email se reset link)
+Login page par `Forgot password?` se email dalo to backend random token banata hai, us ka SHA-256 hash + 15 minute ki expiry `User` me save karta hai (asal token DB me nahi jata), phir Nodemailer se Gmail ke zariye reset link user ke email par bhejta hai (`backend/config/email.js`). Link par click karo to `/reset-password/:token` page khulta hai; naya password dalne par backend token ka hash match karta hai aur expiry check karta hai, phir password save (pre-save hook hash karta hai) aur token delete kar deta hai. Email ke liye 2 env vars zaroori hain: `EMAIL_USER` (Gmail) aur `EMAIL_PASS` (Gmail app password — Google Account → Security → 2-Step Verification → App passwords se banta hai, normal password nahi) — sirf `.env` / Vercel Environment Variables me, kabhi code ya GitHub me nahi.
+
 ## CV upload (Cloudinary)
 Seeker Apply form me computer se PDF select karta hai. Frontend file ko FormData me bhejta hai, backend `multer` se file memory me leta hai (sirf PDF, max 5MB), phir Cloudinary par upload karta hai (`hirenest-cvs` folder) aur us ka link `resumeLink` me save karta hai. Employer Applicants page par `Download CV` se wahi PDF kholta hai. Cloudinary ki 3 values zaroori hain: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` — sirf `.env` / Vercel Environment Variables me, kabhi code ya GitHub me nahi.
 

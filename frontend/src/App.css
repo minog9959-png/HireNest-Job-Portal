@@ -47,6 +47,8 @@ a:hover { text-decoration: underline; }
 .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .nav-links a { color: #dbeafe; font-weight: 600; }
 .nav-links a:hover { color: #fff; }
+/* Jis page par ho, us ka link bhi hover jaisa safed rahega */
+.nav-links a.nav-active { color: #fff; }
 .nav-links button {
   background: #fff;
   color: #0f2440;

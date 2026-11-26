@@ -1,4 +1,4 @@
-import { Link, Route, Routes, useNavigate } from 'react-router-dom';
+import { NavLink, Route, Routes, useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
@@ -25,12 +25,12 @@ export default function App() {
           <span>HireNest</span>
         </Link>
         <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/jobs">Jobs</Link>
-          {user?.role === 'seeker' && <Link to="/my-applications">My Applications</Link>}
-          {user?.role === 'employer' && <Link to="/my-jobs">My Jobs</Link>}
-          {user?.role === 'employer' && <Link to="/post-job">Post Job</Link>}
-          {!user && <><Link to="/login">Login</Link><Link to="/register">Register</Link></>}
+          {/* Active link ka rang hover jaisa safed: NavLink khud active class deta hai */}
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-active' : '')}>Home</NavLink>
+          <NavLink to="/jobs" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Jobs</NavLink>
+          {user?.role === 'seeker' && <NavLink to="/my-applications" className={({ isActive }) => (isActive ? 'nav-active' : '')}>My Applications</NavLink>}
+          {user?.role === 'employer' && <NavLink to="/post-job" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Post Job</NavLink>}
+          {!user && <><NavLink to="/login" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Login</NavLink><NavLink to="/register" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Register</NavLink></>}
           {user && (
             <>
               <span className="user-chip">{user.name} • {user.role === 'seeker' ? 'Seeker' : 'Employer'}</span>
