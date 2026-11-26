@@ -29,6 +29,7 @@ export default function App() {
           <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-active' : '')}>Home</NavLink>
           <NavLink to="/jobs" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Jobs</NavLink>
           {user?.role === 'seeker' && <NavLink to="/my-applications" className={({ isActive }) => (isActive ? 'nav-active' : '')}>My Applications</NavLink>}
+          {user?.role === 'employer' && <NavLink to="/my-jobs" className={({ isActive }) => (isActive ? 'nav-active' : '')}>My Jobs</NavLink>}
           {user?.role === 'employer' && <NavLink to="/post-job" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Post Job</NavLink>}
           {!user && <><NavLink to="/login" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Login</NavLink><NavLink to="/register" className={({ isActive }) => (isActive ? 'nav-active' : '')}>Register</NavLink></>}
           {user && (
