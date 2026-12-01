@@ -273,3 +273,11 @@ button:disabled:hover { background: #94a3b8; }
 
 /* Form ke neeche chhota link, jaise "Forgot password?" */
 .form-link { margin: 0; text-align: right; font-size: 14px; }
+
+/* Pagination: Jobs page par neeche page buttons */
+.pagination { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 24px 0 8px; }
+.pagination button { background: #fff; color: #2563eb; border: 1px solid #bfdbfe; padding: 8px 14px; }
+.pagination button:hover:not(:disabled) { background: #eff6ff; }
+.pagination button.page-active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.pagination button:disabled { background: #f3f4f6; color: #9ca3af; border-color: #e5e7eb; cursor: not-allowed; }
+.pagination span { font-size: 14px; color: #4b5563; font-weight: 600; }

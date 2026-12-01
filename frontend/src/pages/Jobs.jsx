@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
+// Pagination: aik page par 8 jobs. Saari jobs aik dafa load hoti hain,
+// phir slice() se sirf us page ki 8 jobs dikhate hain.
+const JOBS_PER_PAGE = 8;
+
 // Search + filter: teeno inputs sirf URL query banate hain, backend filter karta hai
 export default function Jobs() {
   const [jobs, setJobs] = useState([]);
@@ -11,11 +15,20 @@ export default function Jobs() {
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState('');
   const [type, setType] = useState('');
+  // Kis page par hain, ye state me rakhte hain (shuru me page 1)
+  const [page, setPage] = useState(1);
   // Cold start: Vercel backend sota hai, pehli request fail ho sakti hai.
   // Is liye pehle "Loading..." dikhate hain, "No jobs found" nahi,
   // aur fail ho to khud 2 dafa dobara try karte hain.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  // Kul kitne pages banenge: jobs / 8, upar wala poora number (12 jobs -> 2 pages)
+  const totalPages = Math.max(1, Math.ceil(jobs.length / JOBS_PER_PAGE));
+  // Agar search ke baad jobs kam ho jayen aur page bara reh jaye, to aakhri page par le aao
+  const currentPage = Math.min(page, totalPages);
+  // Sirf is page ki jobs: page 1 -> slice(0, 8), page 2 -> slice(8, 16)
+  const pageJobs = jobs.slice((currentPage - 1) * JOBS_PER_PAGE, currentPage * JOBS_PER_PAGE);
 
   async function load(attempt = 0) {
     const q = new URLSearchParams();
@@ -65,12 +78,13 @@ export default function Jobs() {
           <option>Remote</option>
           <option>Internship</option>
         </select>
-        <button onClick={() => load()}>Search</button>
+        {/* Search dabane par page 1 par wapas, warna page 2 par naye chhote result khali dikhte */}
+        <button onClick={() => { setPage(1); load(); }}>Search</button>
       </div>
       {loading && <p>Loading jobs, please wait...</p>}
       {!loading && error && <p>{error}</p>}
       {!loading && !error && jobs.length === 0 && <p>No jobs found.</p>}
-      {jobs.map((job) => (
+      {pageJobs.map((job) => (
         <div key={job._id} className="card">
           <h3>{job.title} {appliedIds.has(String(job._id)) && <span className="applied-badge">✓ Applied</span>}</h3>
           <p>{job.company} — {job.location} — {job.type}</p>
@@ -78,6 +92,17 @@ export default function Jobs() {
           <Link to={`/jobs/${job._id}`}>View Details</Link>
         </div>
       ))}
+      {/* Pagination: sirf tab dikhao jab 1 se ziyada pages hon */}
+      {!loading && !error && totalPages > 1 && (
+        <div className="pagination">
+          <button disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+            <button key={n} className={n === currentPage ? 'page-active' : ''} onClick={() => setPage(n)}>{n}</button>
+          ))}
+          <button disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+          <span>Page {currentPage} of {totalPages}</span>
+        </div>
+      )}
     </div>
   );
 }
