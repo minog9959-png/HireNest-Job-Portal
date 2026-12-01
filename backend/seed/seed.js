@@ -1,3 +1,5 @@
+// Atlas SRV lookup router ke DNS se block ho sakti hai (querySrv ECONNREFUSED) — is liye Node ko Google DNS use karne ko kaha gaya hai, jaisa server.js me hai.
+require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('../models/User');
