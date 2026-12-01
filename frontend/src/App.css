@@ -239,6 +239,34 @@ h1 + div input, h1 + div select { width: auto; flex: 1 1 180px; }
   vertical-align: middle;
 }
 
+/* Applicants page: details columns me, gap ke sath, card ki poori width par */
+.applicant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 24px;
+  width: 100%;
+  margin: 12px 0 16px;
+}
+.applicant-field { display: flex; flex-direction: column; gap: 2px; }
+.applicant-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #6b7280; }
+.applicant-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Status badge: shortlisted green, hired blue, rejected red, reviewed gray */
+.status-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid;
+  text-transform: capitalize;
+  width: fit-content;
+}
+.status-shortlisted { background: #dcfce7; color: #15803d; border-color: #86efac; }
+.status-hired { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-rejected { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.status-reviewed { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+
 /* Disabled button: apply ho chuka ho to Apply dabana band */
 button:disabled { background: #94a3b8; cursor: not-allowed; opacity: 0.7; }
 button:disabled:hover { background: #94a3b8; }
