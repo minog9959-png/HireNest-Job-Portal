@@ -56,6 +56,33 @@ const NEW_JOBS = [
     description: 'Build responsive pages with React and Tailwind CSS.',
     requirements: 'React, Tailwind CSS, HTML, CSS',
   },
+  {
+    title: 'Full Stack Developer (MERN)',
+    company: 'TechZone',
+    location: 'Lahore',
+    type: 'Full-time',
+    salary: '120,000 - 180,000 PKR',
+    description: 'Build and maintain full-stack web apps using the MERN stack.',
+    requirements: 'MongoDB, Express, React, Node.js',
+  },
+  {
+    title: 'QA Intern (Manual Testing)',
+    company: 'QualityHub',
+    location: 'Lahore',
+    type: 'Internship',
+    salary: '20,000 PKR',
+    description: 'Learn manual testing, write test cases and report bugs in real projects.',
+    requirements: 'Manual Testing, Test Cases, Bug Reporting',
+  },
+  {
+    title: 'Web Developer Intern',
+    company: 'DigitalCraft',
+    location: 'Lahore',
+    type: 'Internship',
+    salary: '25,000 PKR',
+    description: 'Help build websites with HTML, CSS and JavaScript.',
+    requirements: 'HTML, CSS, JavaScript',
+  },
 ];
 
 async function addJobs() {

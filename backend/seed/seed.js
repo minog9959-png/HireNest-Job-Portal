@@ -96,6 +96,36 @@ async function seed() {
       requirements: 'React, Tailwind CSS, HTML, CSS',
       employer: employer._id,
     },
+    {
+      title: 'Full Stack Developer (MERN)',
+      company: 'TechZone',
+      location: 'Lahore',
+      type: 'Full-time',
+      salary: '120,000 - 180,000 PKR',
+      description: 'Build and maintain full-stack web apps using the MERN stack.',
+      requirements: 'MongoDB, Express, React, Node.js',
+      employer: employer._id,
+    },
+    {
+      title: 'QA Intern (Manual Testing)',
+      company: 'QualityHub',
+      location: 'Lahore',
+      type: 'Internship',
+      salary: '20,000 PKR',
+      description: 'Learn manual testing, write test cases and report bugs in real projects.',
+      requirements: 'Manual Testing, Test Cases, Bug Reporting',
+      employer: employer._id,
+    },
+    {
+      title: 'Web Developer Intern',
+      company: 'DigitalCraft',
+      location: 'Lahore',
+      type: 'Internship',
+      salary: '25,000 PKR',
+      description: 'Help build websites with HTML, CSS and JavaScript.',
+      requirements: 'HTML, CSS, JavaScript',
+      employer: employer._id,
+    },
   ]);
   console.log('Seed done. Seeker: seeker@demo.local / 123456 | Employer: employer@demo.local / 123456');
   process.exit(0);
